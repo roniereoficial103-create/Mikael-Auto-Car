@@ -316,9 +316,81 @@
   .hero h1{font-size:clamp(42px,11vw,76px);text-transform:uppercase;letter-spacing:.01em}
   .hero .logo-img{width:124px;height:124px}
   @media(max-width:640px){.hero .logo-img{width:104px;height:104px}}
+
+  /* ============ aba de apresentação (splash) ============ */
+  #splash{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;
+    text-align:center;padding:28px 22px;cursor:pointer;overflow:hidden;
+    background:
+      radial-gradient(900px 520px at 85% -10%,rgba(56,189,248,.20),transparent 60%),
+      radial-gradient(800px 520px at -10% 35%,rgba(251,146,60,.14),transparent 60%),
+      radial-gradient(760px 560px at 110% 95%,rgba(20,200,232,.14),transparent 60%),
+      var(--bg);
+    transition:transform .75s cubic-bezier(.76,0,.24,1),opacity .6s ease}
+  #splash.on{display:flex}
+  #splash.out{transform:translateY(-100%);opacity:.92;pointer-events:none}
+  #splash .splash-inner{max-width:640px;width:100%;animation:splashIn .9s cubic-bezier(.22,1,.36,1) both}
+  @keyframes splashIn{from{opacity:0;transform:translateY(34px) scale(.97)}to{opacity:1;transform:none}}
+  #splash .splash-logo{width:132px;height:132px;border-radius:50%;object-fit:cover;
+    border:3px solid rgba(20,200,232,.65);
+    box-shadow:0 0 0 9px rgba(20,200,232,.07),0 0 54px rgba(20,200,232,.5),0 24px 50px rgba(0,0,0,.6);
+    animation:fadeDown .9s ease both}
+  #splash .splash-badge{margin-top:26px}
+  #splash .splash-title{font-family:'Sora',sans-serif;font-weight:800;text-transform:uppercase;
+    font-size:clamp(40px,11vw,78px);line-height:1.08;letter-spacing:.01em;margin:22px 0 16px;
+    animation:fadeUp 1s .12s ease both}
+  #splash .splash-title .grad{background:linear-gradient(92deg,var(--cyan),var(--blue) 45%,var(--violet));
+    background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:gradShift 5s ease-in-out infinite alternate;filter:drop-shadow(0 0 24px rgba(34,211,238,.4))}
+  #splash .splash-sub{color:var(--muted);font-size:clamp(15px,4.2vw,18px);max-width:520px;margin:0 auto;
+    animation:fadeUp 1s .24s ease both}
+  #splash .splash-btn{margin-top:38px;display:inline-flex;align-items:center;gap:12px;
+    font-family:'Sora',sans-serif;font-size:clamp(18px,5vw,21px);font-weight:800;color:#03202b;
+    background:linear-gradient(120deg,var(--cyan),var(--blue));border:none;border-radius:999px;
+    padding:20px 44px;min-height:64px;cursor:pointer;
+    box-shadow:0 14px 38px rgba(20,200,232,.45),0 0 0 0 rgba(20,200,232,.5);
+    animation:fadeUp 1s .36s ease both,splashPulse 2.2s ease-in-out 1.4s infinite;
+    transition:transform .2s ease;-webkit-tap-highlight-color:transparent}
+  #splash .splash-btn:active{transform:scale(.96)}
+  @keyframes splashPulse{0%,100%{box-shadow:0 14px 38px rgba(20,200,232,.45),0 0 0 0 rgba(20,200,232,.45)}
+    50%{box-shadow:0 14px 44px rgba(20,200,232,.6),0 0 0 16px rgba(20,200,232,0)}}
+  #splash .splash-hint{margin-top:20px;font-size:13.5px;color:var(--faint);animation:fadeUp 1s .48s ease both}
+  body.splash-lock{overflow:hidden}
+  @media(max-width:640px){#splash .splash-logo{width:112px;height:112px}#splash .splash-btn{width:100%;justify-content:center}}
 </style>
 </head>
 <body>
+<div id="splash" role="dialog" aria-modal="true" aria-label="Apresentação do portal Mikael AutoCar">
+  <div class="splash-inner">
+    <img class="splash-logo" src="data:image/jpeg;base64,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" alt="Logo Mikael AutoCar">
+    <div class="splash-badge"><span class="badge"><span class="dot"></span> Portal de acompanhamento</span></div>
+    <p class="splash-title">Seja bem-vindo,<br><span class="grad">Mikael</span></p>
+    <p class="splash-sub">Portal de acompanhamento do Instagram da <b>Mikael AutoCar</b> — seguidores, visualizações e os melhores dias e horários pra postar.</p>
+    <button type="button" class="splash-btn" id="splashEnter">Entrar no portal &#8594;</button>
+    <p class="splash-hint">Toque para ver as informações</p>
+  </div>
+</div>
+<script>
+(function(){
+  var splash = document.getElementById('splash');
+  if(!splash) return;
+  splash.classList.add('on');
+  document.body.classList.add('splash-lock');
+  window.scrollTo(0, 0);
+  var opened = false;
+  function enter(){
+    if(opened) return;
+    opened = true;
+    splash.classList.add('out');
+    document.body.classList.remove('splash-lock');
+    window.scrollTo(0, 0);
+    setTimeout(function(){ splash.style.display = 'none'; }, 800);
+  }
+  splash.addEventListener('click', enter);
+  document.addEventListener('keydown', function(e){
+    if(!opened && (e.key === 'Enter' || e.key === 'Escape' || e.key === ' ')) enter();
+  });
+})();
+</script>
 <div id="progress"></div>
 <div class="aurora"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
 <div class="grid-overlay"></div>
