@@ -95,6 +95,31 @@ article{transition:transform .3s,border-color .3s}article:hover{transform:transl
 .piece>svg{position:absolute;inset:0;transform:translateZ(.2px)}.dial .stage{pointer-events:none}.intro{overflow:clip}
 .joined{position:absolute;inset:0;transform:translateZ(.4px);animation:weld .15s 1.05s both}.metalM{z-index:2;translate:0 0 1px}@keyframes weld{from{opacity:0}to{opacity:1}}
 #welcome:focus{outline:none}
+#voiceOpen,#record{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(105deg,#7ce5ff,#59baff);border-radius:40px;color:#041328;font-weight:700;min-height:46px;padding:11px 19px}
+#voiceOpen{position:absolute;right:5%;top:50%;transform:translateY(-50%);box-shadow:0 5px 26px #04153855}
+#voiceOpen:hover,#record:hover{filter:brightness(1.12)}
+#chat{color:var(--text);background:#0c1627;width:min(480px,96vw);height:min(680px,94vh);height:min(680px,94dvh);max-height:none;max-width:none;margin:auto;border:1px solid #344966;border-radius:24px;padding:19px;box-shadow:0 20px 90px #0009}
+#chat[open]{display:flex;flex-direction:column;gap:12px;animation:rise .28s both}
+html:has(#chat[open]){overflow:hidden}
+#chat::backdrop{background:#020716bb;backdrop-filter:blur(6px)}
+.voiceTop,.prompts,#askForm,#audioControls{display:flex;align-items:center;gap:7px}
+.voiceTop{justify-content:space-between;border-bottom:1px solid var(--edge);padding-bottom:12px}
+#exitVoice{font-size:27px;padding:4px 11px}
+#history{flex:1;min-height:90px;overflow:auto;overscroll-behavior:contain;padding-right:4px}
+#history p{width:fit-content;max-width:94%;padding:11px 14px;margin:0 0 12px;background:#1b2a44;color:#eff6ff;border-radius:17px 17px 17px 4px;font-size:15px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-line}
+#history .mine{margin-left:auto;background:#1756b9;border-radius:17px 17px 4px 17px}
+.prompts{flex-wrap:wrap}
+.prompts button{font-size:12px;border:1px solid #355478;color:#ace2ff;border-radius:18px;padding:8px 10px}
+#sound,#replay{font-size:13px;padding:10px 7px}
+#record[aria-pressed=true]{background:#ffabb0;color:#35091c;box-shadow:0 0 18px #fc71834d}
+#record[hidden]{display:none}
+#notice{color:#9edbff;font-size:13px}
+#notice:empty{display:none}
+#question{min-width:0;flex:1;padding:12px 10px;color:white;font:16px Inter,Arial;background:#08111e;border-radius:10px;border:1px solid #394f70}
+#askForm button{background:#2763d9;color:white;padding:13px}
+#chat .privacy{font-size:11px;line-height:1.4}
+@media(max-width:780px){#voiceOpen{position:static;transform:none;display:flex;margin-top:19px}#numeros .hero{padding-bottom:22px}#chat{padding:14px;gap:9px}#record{padding:9px 13px}}
+@media(max-height:530px){#chat[open]{gap:5px;padding:10px}.prompts,.voiceTop small{display:none}.voiceTop{padding-bottom:0}#chat .privacy{font-size:10px}}
 </style></head><body><dialog id="welcome" aria-labelledby="greeting">
  <div class="intro">
   <div class="dial" aria-hidden="true"><svg style="position:absolute;width:0;height:0"><defs>
@@ -133,7 +158,7 @@ article{transition:transform .3s,border-color .3s}article:hover{transform:transl
 <header><div class="head"><button class="brand" aria-label="Voltar às boas-vindas"><img src="data:image/jpeg;base64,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" alt="Mikael AutoCar"><div>Mikael AutoCar<small>Portal de acompanhamento</small></div></button>
 <nav><a href="#numeros" class="active">Resumo</a><a href="#horarios">Horários</a><a href="#posts">Conteúdos</a><a href="#acompanhamento">Evolução</a></nav></div></header>
 <main id="numeros"><div class="hero"><div class="wave" aria-hidden="true"></div><div class="date">Instagram · 29 de dezembro de 2026</div>
-<h1 tabindex="-1" style="outline:none">Olá, <span>Mikael!</span></h1><a href="https://www.instagram.com/mikaelautocarveiculos5/" target="_blank" rel="noopener">@mikaelautocarveiculos5 ↗</a></div>
+<h1 tabindex="-1" style="outline:none">Olá, <span>Mikael!</span></h1><a href="https://www.instagram.com/mikaelautocarveiculos5/" target="_blank" rel="noopener">@mikaelautocarveiculos5 ↗</a><button id="voiceOpen" aria-haspopup="dialog"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg>Perguntar por voz</button></div>
 <div class="grid"><article><div><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8 M17 4a4 4 0 0 1 0 7 M22 21v-2a4 4 0 0 0-3-4"/></svg>Seguidores</div><strong>5.847</strong><small>567 publicações no perfil</small></article><article><div><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z M12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6"/></svg>Visualizações</div><strong>12.371</strong><small>4 reels em dezembro</small></article><article><div><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V12 M12 20V4 M20 20V9"/></svg>Média por reel</div><strong>3.093</strong><small>Visualizações em dezembro</small></article><article><div><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21L3 12C-2 5 7 0 12 6C17 0 26 5 21 12Z"/></svg>Curtidas</div><strong>660</strong><small>8 posts em dezembro</small></article></div><div class="pair">
 <section id="horarios"><h2>Quando publicar</h2><p>Visualizações médias por dia da semana nos 41 reels analisados. Toque em um dia para comparar.</p><div class="rank"><div class="rank-row"><span>Segunda</span><div class="track"><div class="fill after" style="--w:100%"></div></div><span class="val">2.138<small>10 reels</small></span></div>
 <div class="rank-row"><span>Sábado</span><div class="track"><div class="fill after" style="--w:64%"></div></div><span class="val">1.376<small>2 reels</small></span></div>
@@ -172,7 +197,16 @@ article{transition:transform .3s,border-color .3s}article:hover{transform:transl
     <p><b style="color:var(--text)">Mikael AutoCar</b> · Rua Parque 02, 455 — Jóquei Clube, Boa Vista/RR</p>
     <p>Orçamentos pelo WhatsApp: <a href="https://wa.me/5595991455535" target="_blank" rel="noopener">95 99145-5535</a> · Instagram <a href="https://www.instagram.com/mikaelautocarveiculos5" target="_blank" rel="noopener">@mikaelautocarveiculos5</a></p>
     <p style="margin-top:10px">Acompanhamento de marketing por Daniell Santtos · <a href="https://www.instagram.com/roniereooficial" target="_blank" rel="noopener">@roniereooficial</a></p>
-  </footer></main>
+  </footer></main><dialog id="chat" aria-labelledby="voiceTitle">
+<div class="voiceTop"><div><h2 id="voiceTitle">Pergunte ao portal</h2><small>Instagram · Dados de 29/12/2026</small></div><button id="exitVoice" aria-label="Fechar conversa">×</button></div>
+<div id="history" role="log" aria-live="polite" aria-label="Conversa"><p>Olá, Mikael! Quer saber como foi dezembro ou qual é o melhor horário para postar?</p></div>
+<div class="prompts"><button>Resumo de dezembro</button><button>Melhor horário</button><button>Reel mais visto</button></div>
+<div id="audioControls"><button id="record"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg><span>Falar</span></button><button id="sound" aria-pressed="true">Voz ligada</button><button id="replay" hidden>Ouvir</button></div>
+<div id="notice" role="status"></div>
+<form id="askForm"><input id="question" aria-label="Sua pergunta" autocomplete="off" placeholder="Digite sua pergunta…" maxlength="350" required><button aria-label="Enviar pergunta">Enviar</button></form>
+<small class="privacy">Uma pergunta por toque. O navegador pode enviar áudio ao serviço de reconhecimento de voz. O portal não salva a conversa.</small>
+</dialog>
+
 <script>
 for(let n=0;n<48;n++){
  const line=document.createElement('i')
@@ -258,4 +292,120 @@ document.querySelectorAll('.rank,.bars').forEach((chart,c)=>{
  })
 })
 buttons.forEach(b=>b.addEventListener('click',()=>pop(document.querySelector('tbody'))))
+;(()=>{
+const $=s=>document.querySelector(s)
+const chat=$('#chat'),input=$('#question'),log=$('#history'),notice=$('#notice'),mic=$('#record'),sound=$('#sound'),again=$('#replay')
+const Rec=window.SpeechRecognition||window.webkitSpeechRecognition, speaker=window.speechSynthesis
+const nf=n=>n.toLocaleString('pt-BR')
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
+const posts=rows.map(r=>Array.from(r.cells,c=>c.innerText||c.textContent))
+const days=[...document.querySelectorAll('.rank-row')].map(r=>[r.firstElementChild.textContent,r.querySelector('.val').firstChild.textContent,r.querySelector('small').textContent])
+const metrics=[...document.querySelectorAll('article strong')].map(x=>x.textContent)
+const [followers,views,avg,likes]=metrics
+let heard=null,reading=null,muted=!speaker,last='',context=null
+const unavailable='O painel tem dados até 29 de dezembro de 2026. Não tenho essa informação. Posso comparar dias de postagem, mostrar os resultados dos reels ou resumir dezembro.'
+function answer(text){
+ const q=norm(text),has=re=>re.test(q)
+ const dec=posts.filter(p=>p[0].includes('/12/'))
+ const sum=(list,col)=>nf(list.reduce((n,p)=>n+(Number(p[col].replaceAll('.',''))||0),0))
+ const summary='Até 29 de dezembro, o perfil tinha '+followers+' seguidores. As '+dec.length+' publicações de dezembro somaram '+likes+' curtidas e '+sum(dec,5)+' comentários. Os quatro reels tiveram '+views+' visualizações, média de '+avg+' por vídeo.'
+ if(has(/senha|pagamento|vendas|fatur|orcamento|preco|custa|alcance|impress|salvamento|compartilha|stories|story|invest|anuncio|clique|publico alvo|202[0-57-9]|janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|ontem|semana passada/))return unavailable
+ if(has(/cresci|ganh|perdi|novos seguidores|aument|diminui|evolu|variacao/)&&!has(/como|dicas/))return 'O primeiro registro foi de '+followers+' seguidores em 29 de dezembro de 2026. Falta outra medição para calcular a evolução.'
+ let found=days.filter(d=>q.split(' ').includes(norm(d[0])))
+ if(has(/domingo/)&&!found.length)return 'Não há reels de domingo na amostra. A maior média foi na segunda, com 2.138 visualizações.'
+ if(has(/\bdia\b|horari|hora|quando|postar|publicar|frequencia/)&&!has(/bmw|bastidor|dia [0-9]/)||found.length){
+ context=null
+ if(found.length)return found.map(d=>d[0]+': média de '+d[1]+' visualizações em '+d[2]+'.').join(' ')+(has(/horari|hora|quando/)?' Os horários sugeridos no painel são das 7 às 8 ou das 14 às 16 horas.':'')
+ if(has(/pior|menos|menor/))return 'Entre os dias com dados, terça teve a menor média, 648 visualizações em seis reels.'
+ return 'Priorize segunda-feira, das 7 às 8 da manhã ou das 14 às 16 horas. A segunda teve a maior média, 2.138 visualizações em dez reels.'
+ }
+ if(has(/dica|estrateg|suger|sugest|ideia|melhorar|recomenda|como crescer|o que fazer/))return 'Teste um reel com o antes e depois do carro, mostrando os bastidores e a entrega. A entrega da BMW teve 8.880 visualizações. Compare o próximo resultado com a média de '+avg+' em dezembro.'
+ if(has(/seguidor|seguindo|seguem|followers/)&&!has(/resumo|geral/)){context=null;return 'Em 29 de dezembro, o perfil tinha '+followers+' seguidores e 567 publicações.'}
+ if(has(/resumo|\bgeral\b|balanco|desempenho do perfil|como (foi|esta|ta|estao|vao)|resultados do mes/)&&!has(/bmw|bastidor|novembro/)){context=null;return summary}
+ const follow=context!==null&&has(/^(e |quant|qual |ele |esse |essa |teve |curtida|comentario|views|visualiza)/)&&!has(/mes|dezembro|novembro|total|media|mais |menos |publicac|reels|videos|perfil|geral/)
+ if(has(/mais vist|mais curtid|melhor reel|mais visualiz|mais coment/)&&has(/novembro|foto|carrossel/))return 'O destaque geral é o reel da BMW. Para conferir os outros formatos, use os filtros em Conteúdos.'
+ let i=has(/bmw|b m w|entrega da|dia 0?7\b/)?4:has(/bastidor|dia 0?9\b/)?3:has(/polo/)?9:has(/sw4/)?8:has(/mais (vist|curtid|coment|visualiz)|melhor (reel|video|post|conteudo|publicacao)|bombou|viralizou|destaque|maior (numero|desempenho)|mais (views|visualizacoes|curtidas)|deu certo/)?4:has(/ultim[oa] (reel|video)/)?2:has(/ultim[oa] (post|publicacao|foto)/)?0:follow?context:null
+ if(i!==null){
+ context=i
+ const p=posts[i]
+ return (i===4?'O reel da entrega da BMW':i===3?'O reel dos bastidores':p[1]+' de '+p[0].slice(0,5))+' teve '+(p[3]==='—'?'':p[3]+' visualizações, ')+p[4]+' curtidas e '+p[5]+(p[5]==='1'?' comentário.':' comentários.')+' Publicado em '+p[0].slice(0,5)+' às '+rows[i].cells[0].querySelector('.dash').textContent.slice(0,5)+'.'
+ }
+ context=null
+ if(has(/novembro/))return 'Só tenho quatro posts de novembro na lista recente. Eles somaram '+sum(posts.slice(8),4)+' curtidas e '+sum(posts.slice(8),5)+' comentários. Não representam o mês inteiro.'
+ if(has(/media/))return 'A média de dezembro foi de '+avg+' visualizações por reel. Na amostra de 41 reels, a média foi de 1.199.'
+ const subset=has(/foto/)?'Foto':has(/carrosse/)?'Carrossel':has(/reel|video/)?'Reel':''
+ const data=dec.filter(p=>!subset||p[1]===subset)
+ if(has(/curtid|likes|coment|interac|engaj/))return 'Em dezembro, '+data.length+' '+(subset?subset==='Reel'?'reels':subset==='Foto'?'fotos':'carrosséis':'publicações')+' somaram '+sum(data,4)+' curtidas e '+sum(data,5)+' comentários.'
+ if(has(/visualiz|views|vista|assist/))return subset&&subset!=='Reel'?unavailable:'Os quatro reels de dezembro tiveram '+views+' visualizações até 29 de dezembro. A entrega da BMW respondeu por cerca de 72% delas.'
+ if(has(/post|publicac|foto|carrosse|reel|video/))return 'O perfil tinha 567 publicações. Em dezembro foram quatro reels, duas fotos e dois carrosséis até o dia 29.'
+ if(has(/dezembro|resultado|desempenho|estatistica|metrica|numeros/))return summary
+ if(has(/^(oi|ola|bom dia|boa tarde|boa noite|ajuda)\b/))return 'Olá, Mikael! Pergunte, por exemplo, qual foi o reel mais visto ou quantas curtidas o perfil recebeu em dezembro.'
+ return unavailable
+}
+function bubble(s,user=false){
+ const p=document.createElement('p');p.textContent=s;if(user)p.className='mine'
+ log.append(p);log.scrollTop=log.scrollHeight
+}
+function stopTalk(){
+ if(reading){reading=null;speaker.cancel()}
+ again.textContent='Ouvir'
+}
+function stopMic(){
+ const old=heard;heard=null
+ mic.setAttribute('aria-pressed','false');mic.querySelector('span').textContent='Falar'
+ if(old)try{old.abort()}catch{}
+}
+function speak(){
+ if(!speaker||!last||muted)return
+ stopTalk();stopMic()
+ const phrase=new SpeechSynthesisUtterance(last.replace(/(\d)\.(\d{3})/g,'$1$2'))
+ phrase.lang='pt-BR'
+ const voice=speaker.getVoices().find(v=>/^pt[-_]BR/i.test(v.lang))
+ if(voice)phrase.voice=voice
+ reading=phrase;again.textContent='Parar'
+ const done=fail=>{if(reading!==phrase)return;reading=null;again.textContent='Ouvir';if(fail)notice.textContent='Não consegui reproduzir a voz. A resposta está no chat.'}
+ phrase.onend=()=>done(false);phrase.onerror=()=>done(true)
+ try{speaker.speak(phrase)}catch{done(true)}
+}
+function submit(s){
+ s=s.trim();if(!s)return
+ stopMic();stopTalk();notice.textContent=''
+ bubble(s,true);last=answer(s);bubble(last)
+ again.hidden=!speaker||muted
+ speak()
+}
+$('#voiceOpen').onclick=()=>{chat.showModal();log.scrollTop=log.scrollHeight}
+$('#exitVoice').onclick=()=>chat.close()
+chat.onclose=()=>{stopMic();stopTalk();notice.textContent='';context=null;last='';again.hidden=true;input.value='';while(log.children.length>1)log.lastChild.remove()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMic();stopTalk();notice.textContent=''}})
+$('#askForm').onsubmit=e=>{e.preventDefault();const s=input.value;input.value='';submit(s)}
+document.querySelectorAll('.prompts button').forEach(b=>b.onclick=()=>submit(b.textContent))
+sound.hidden=!speaker
+sound.onclick=()=>{muted=!muted;stopTalk();sound.textContent=muted?'Voz desligada':'Voz ligada';sound.setAttribute('aria-pressed',!muted);again.hidden=muted||!last}
+again.onclick=()=>{if(reading)stopTalk();else speak()}
+if(!Rec){mic.hidden=true;$('.privacy').textContent='Este navegador não oferece reconhecimento de voz. Digite sua pergunta. O portal não salva a conversa.'}
+mic.onclick=()=>{
+ if(heard){stopMic();notice.textContent='';return}
+ stopTalk()
+ try{
+ const r=new Rec();heard=r;r.lang='pt-BR';r.interimResults=true;r.continuous=false
+ mic.setAttribute('aria-pressed','true');mic.querySelector('span').textContent='Cancelar'
+ notice.textContent='Aguardando o microfone…'
+ r.onstart=()=>{if(heard===r)notice.textContent='Ouvindo… Faça sua pergunta.'}
+ r.onresult=e=>{
+ if(heard!==r)return
+ const result=e.results[e.resultIndex],text=result[0].transcript
+ if(result.isFinal&&text.trim())submit(text)
+ else notice.textContent=text
+ }
+ r.onerror=e=>{
+ if(heard!==r)return
+ stopMic()
+ notice.textContent=({'not-allowed':'Microfone bloqueado. Permita o acesso nas configurações do navegador ou digite sua pergunta.','service-not-allowed':'Voz indisponível neste navegador. Digite a pergunta.','audio-capture':'Microfone indisponível. Confira seu dispositivo ou digite a pergunta.',network:'Falha de conexão com o serviço de voz. Tente de novo ou digite.'})[e.error]||'Não entendi. Toque em Falar para tentar novamente ou digite.'
+ }
+ r.onend=()=>{if(heard===r){stopMic();notice.textContent='Não ouvi a pergunta. Tente novamente ou digite.'}}
+ r.start()
+ }catch{stopMic();notice.textContent='Não consegui abrir o microfone. Digite sua pergunta.'}
+}
+})()
 </script></body></html>
