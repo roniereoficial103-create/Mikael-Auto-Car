@@ -23,12 +23,59 @@ table{border-collapse:collapse;width:100%;margin-top:16px;font-size:14px}td,th{p
 @media(max-width:900px){.pair{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.head,.tools{flex-direction:column;align-items:start;gap:10px}.head{padding-top:10px;gap:2px}nav{width:100%;justify-content:space-between;gap:4px}html{scroll-padding-top:120px}.brand img{width:40px}nav a{font-size:13px}article,section{padding:18px}.hero{margin-top:16px;padding:28px 20px}}
 @media(max-width:720px){table,tbody{display:block}thead{position:absolute;clip-path:inset(100%)}tr:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--edge);padding:16px 0}td,td.num{border:0;padding:0;text-align:left}td:first-child{grid-column:span 2;width:auto;font-size:12px;color:var(--muted)}td br{display:none}.dash{margin-left:5px}td:nth-child(2){text-align:right;font-size:12px}td:nth-child(3){grid-column:span 3;margin-bottom:5px;overflow-wrap:anywhere}.num:before{content:attr(data-label);display:block;color:var(--muted);font-size:11px;font-weight:400}.grid{gap:10px}article{padding:14px}article div{font-size:13px;gap:6px}article svg{width:17px}strong{font-size:28px;margin:10px 0 4px}small{font-size:12px}.wave{mask-image:linear-gradient(110deg,transparent 40%,black 110%)}.hero{padding:26px 18px 36px}.date{font-size:10px;letter-spacing:1px}.hero a{font-size:14px}.rank-row{grid-template-columns:62px 1fr 48px;gap:10px}.rank-row small{display:block;margin:0;font-size:11px}.rank{gap:10px}h2{font-size:20px}button{padding:9px 8px;font-size:13px}.filters{gap:0}nav a{font-size:12px}.bar-label{line-height:1.4}.bars small{display:block}footer p{font-size:12px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.fill{animation:grow .8s ease-out;transform-origin:left}@keyframes grow{from{transform:scaleX(0)}}}
-</style></head><body><header><div class="head"><div class="brand"><img src="data:image/jpeg;base64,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" alt="Mikael AutoCar"><div>Mikael AutoCar<small>Portal de acompanhamento</small></div></div>
+html:has(#welcome[open]){overflow:hidden}
+#welcome{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100%;color:white;background:radial-gradient(ellipse at 50% 28%,#103467 0%,#08162c 36%,#040a15 78%);text-align:center;isolation:isolate}
+#welcome[open]{display:flex}#welcome::backdrop{background:#040a15}
+#welcome:before,#welcome:after{content:'';position:fixed;z-index:-1;width:155vw;height:65vh;top:65%;left:-28vw;transform:rotate(-13deg);border-radius:50%;background:repeating-radial-gradient(ellipse,transparent 0 9px,#327cff42 10px,transparent 11px);mask-image:linear-gradient(90deg,#000,transparent 46%,#000);animation:tide 8s ease-in-out infinite alternate}
+#welcome:after{transform:rotate(15deg);top:68%;opacity:.6;animation-delay:-4s}
+.intro{margin:auto;padding:32px 18px;max-width:720px;animation:rise .75s both}
+.dial{position:relative;width:clamp(120px,24vh,210px);aspect-ratio:1;margin:0 auto 18px;display:grid;place-items:center}
+.dial img{width:71%;border-radius:50%;box-shadow:0 0 0 1px #62caff80,0 0 48px #167fff88}
+.dial:before,.rotor{content:'';position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(#69cfff99 0 1deg,transparent 1deg 5deg);mask-image:radial-gradient(transparent 64%,black 65%)}
+.rotor{inset:6%;background:conic-gradient(transparent 30%,#60e8ff,transparent 73%,#477dff);mask-image:radial-gradient(transparent 68%,black 69%);animation:rev 5s linear infinite}
+.eyebrow{color:#93dcff;text-transform:uppercase;letter-spacing:.24em;font-size:13px;font-weight:700}
+#greeting{margin:20px 0 16px;font:800 clamp(32px,8.4vw,74px)/1.08 Sora,Arial;letter-spacing:-.055em}
+#greeting span{background:linear-gradient(110deg,#48aaff,#7df6ff,#4899ff);background-clip:text;color:transparent}
+.intro p{margin:auto;max-width:425px;font-size:clamp(15px,2vw,17px);color:#bfcee4;text-wrap:balance}
+#enter{margin-top:30px;padding:15px 28px;border-radius:30px;font-size:16px;font-weight:700;color:#031329;background:linear-gradient(110deg,#5eb5ff,#7ceaff);box-shadow:0 8px 34px #148fff45;transition:transform .25s,box-shadow .25s}
+#enter span{display:inline-block;margin-left:14px;font-size:21px;animation:arrow 1.7s infinite}
+#enter:hover{transform:translateY(-3px);box-shadow:0 8px 44px #148fff88}
+#enter:active{transform:scale(.96)}#enter:focus-visible{outline-offset:6px}
+#welcome.leaving{animation:out .54s both;pointer-events:none}#welcome.leaving::backdrop{animation:out .54s both}
+.brand{padding:0;text-align:left;color:white}.brand:hover{background:transparent;color:var(--sky)}
+.chartChoice{cursor:pointer;border-radius:8px;transition:background .25s,box-shadow .25s}
+.chartChoice:hover,.chartChoice[aria-pressed=true]{background:#203759;box-shadow:0 0 0 6px #203759}
+.chartChoice:focus-visible{outline:2px solid var(--sky);outline-offset:5px}
+.chartChoice[aria-pressed=true] .fill{background:#62e6ff}
+article{transition:transform .3s,border-color .3s}article:hover{transform:translateY(-4px);border-color:#488cc9}
+@keyframes rev{to{transform:rotate(360deg)}}
+@keyframes tide{to{translate:0 -8vh}}
+@keyframes arrow{50%{transform:translateX(6px)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes out{to{opacity:0;transform:scale(1.14);filter:blur(5px)}}
+@media(prefers-reduced-motion:no-preference){
+.entered .hero,.entered article,.entered .pair{animation:rise .58s ease-out backwards}
+.entered article{animation-delay:.09s}.entered article:nth-child(2){animation-delay:.17s}.entered article:nth-child(3){animation-delay:.25s}.entered article:nth-child(4){animation-delay:.33s}.entered .pair{animation-delay:.4s}
+.entered .wave{animation:tide 7s ease-in-out infinite alternate}
+.fill{animation:none}.entered .seen .fill{animation:grow .85s .4s backwards}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+#welcome.leaving::backdrop{background:transparent}.entered .hero{animation-delay:.2s}.entered article:nth-child(n){animation-delay:.38s}.entered .pair{animation-delay:.52s}
+</style></head><body><dialog id="welcome" aria-labelledby="greeting">
+ <div class="intro">
+  <div class="dial" aria-hidden="true"><div class="rotor"></div></div>
+  <div class="eyebrow">Mikael AutoCar</div>
+  <h2 id="greeting">Seja bem-vindo,<br><span>Mikael!</span></h2>
+  <p>Acompanhe os resultados do seu Instagram e descubra quais conteúdos mais se destacaram.</p>
+  <button id="enter" autofocus>Entrar no portal <span aria-hidden="true">→</span></button>
+ </div>
+</dialog>
+<header><div class="head"><button class="brand" aria-label="Voltar às boas-vindas"><img src="data:image/jpeg;base64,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" alt="Mikael AutoCar"><div>Mikael AutoCar<small>Portal de acompanhamento</small></div></button>
 <nav><a href="#numeros" class="active">Resumo</a><a href="#horarios">Horários</a><a href="#posts">Conteúdos</a><a href="#acompanhamento">Evolução</a></nav></div></header>
 <main id="numeros"><div class="hero"><div class="wave" aria-hidden="true"></div><div class="date">Instagram · 29 de dezembro de 2026</div>
-<h1>Olá, <span>Mikael!</span></h1><a href="https://www.instagram.com/mikaelautocarveiculos5/" target="_blank" rel="noopener">@mikaelautocarveiculos5 ↗</a></div>
+<h1 tabindex="-1" style="outline:none">Olá, <span>Mikael!</span></h1><a href="https://www.instagram.com/mikaelautocarveiculos5/" target="_blank" rel="noopener">@mikaelautocarveiculos5 ↗</a></div>
 <div class="grid"><article><div><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8 M17 4a4 4 0 0 1 0 7 M22 21v-2a4 4 0 0 0-3-4"/></svg>Seguidores</div><strong>5.847</strong><small>567 publicações no perfil</small></article><article><div><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z M12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6"/></svg>Visualizações</div><strong>12.371</strong><small>4 reels em dezembro</small></article><article><div><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V12 M12 20V4 M20 20V9"/></svg>Média por reel</div><strong>3.093</strong><small>Visualizações em dezembro</small></article><article><div><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21L3 12C-2 5 7 0 12 6C17 0 26 5 21 12Z"/></svg>Curtidas</div><strong>660</strong><small>8 posts em dezembro</small></article></div><div class="pair">
-<section id="horarios"><h2>Quando publicar</h2><p>Visualizações médias por dia da semana nos 41 reels analisados.</p><div class="rank"><div class="rank-row"><span>Segunda</span><div class="track"><div class="fill after" style="--w:100%"></div></div><span class="val">2.138<small>10 reels</small></span></div>
+<section id="horarios"><h2>Quando publicar</h2><p>Visualizações médias por dia da semana nos 41 reels analisados. Toque em um dia para comparar.</p><div class="rank"><div class="rank-row"><span>Segunda</span><div class="track"><div class="fill after" style="--w:100%"></div></div><span class="val">2.138<small>10 reels</small></span></div>
 <div class="rank-row"><span>Sábado</span><div class="track"><div class="fill after" style="--w:64%"></div></div><span class="val">1.376<small>2 reels</small></span></div>
 <div class="rank-row"><span>Sexta</span><div class="track"><div class="fill after" style="--w:53%"></div></div><span class="val">1.129<small>4 reels</small></span></div>
 <div class="rank-row"><span>Quinta</span><div class="track"><div class="fill after" style="--w:45%"></div></div><span class="val">963<small>10 reels</small></span></div>
@@ -37,7 +84,7 @@ table{border-collapse:collapse;width:100%;margin-top:16px;font-size:14px}td,th{p
 </div>
       
 <p class="tip"><b>Segunda-feira, das 7h às 8h</b>, é a primeira janela sugerida. Outra opção é das 14h às 16h. A média de sábado considera apenas dois reels.</p></section>
-<section><h2>Destaques de dezembro</h2><p>Dois reels em parceria com @roniereooficial e a média dos 41 reels para comparação.</p><div class="bars">
+<section><h2>Destaques de dezembro</h2><p>Dois reels em parceria com @roniereooficial e a média dos 41 reels para comparação. Toque nas barras para ver detalhes.</p><div class="bars">
         <div><div class="bar-label"><span class="who">Entrega da BMW (07/dez)</span><span class="val">8.880 <small>views</small></span></div><div class="track"><div class="fill after" style="--w:100%"></div></div></div>
         <div><div class="bar-label"><span class="who">Bastidores Mikael (09/dez)</span><span class="val">1.941 <small>views</small></span></div><div class="track"><div class="fill after" style="--w:22%"></div></div></div>
         <div><div class="bar-label"><span class="who">Média dos reels analisados (41 reels)</span><span class="val">1.199 <small>views</small></span></div><div class="track"><div class="fill before" style="--w:14%"></div></div></div>
@@ -72,7 +119,7 @@ for(let n=0;n<48;n++){
  line.style.cssText='--x:'+(31+n*.44)+'%;--y:'+(60-n*1.51)+'%;--r:'+(-22+n*.28)+'deg'
  document.querySelector('.wave').append(line)
 }
-const rows=[...document.querySelectorAll('tbody tr')],buttons=[...document.querySelectorAll('button')]
+const rows=[...document.querySelectorAll('tbody tr')],buttons=[...document.querySelectorAll('.filters button')]
 rows.forEach(row=>['Views','Curtidas','Comentários'].forEach((label,i)=>row.cells[i+3].dataset.label=label))
 buttons.forEach((button,i)=>button.onclick=()=>{
  buttons.forEach(b=>b.setAttribute('aria-pressed',b===button))
@@ -87,4 +134,71 @@ function updateNav(){
  links.forEach(a=>a.classList.toggle('active',a===current))
 }
 addEventListener('scroll',updateNav,{passive:true});updateNav()
+const welcome=document.querySelector('#welcome'), brand=document.querySelector('.brand')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const logo=brand.querySelector('img').cloneNode()
+logo.alt=''
+document.querySelector('.dial').append(logo)
+const showIntro=()=>{
+ document.body.classList.remove('entered')
+ window.scrollTo({top:0,behavior:'instant'})
+ welcome.classList.remove('leaving')
+ welcome.showModal()
+}
+brand.onclick=showIntro
+welcome.oncancel=e=>e.preventDefault()
+let run=0
+document.querySelector('#enter').onclick=()=>{
+ if(welcome.classList.contains('leaving'))return
+ welcome.classList.add('leaving')
+ document.body.classList.add('entered')
+ const token=++run
+ setTimeout(()=>{
+  welcome.close()
+  window.scrollTo({top:0,behavior:'instant'})
+
+  document.querySelector('h1').focus({preventScroll:true})
+  if(reduced.matches)return
+  document.querySelectorAll('article strong').forEach((el,i)=>{
+   const end=Number(el.dataset.value ||= el.textContent.replaceAll('.',''))
+   const start=performance.now()+90+i*80
+   function frame(now){
+    if(run!==token)return
+    const t=Math.min(1,Math.max(0,(now-start)/1100))
+    el.textContent=Math.round(end*(1-(1-t)**3)).toLocaleString('pt-BR')
+    if(t<1)requestAnimationFrame(frame)
+   }
+   requestAnimationFrame(frame)
+  })
+ },reduced.matches?0:440)
+}
+showIntro()
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('seen',e.isIntersecting)))
+function pop(el){
+ if(!reduced.matches)el.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:330})
+}
+document.querySelectorAll('.rank,.bars').forEach((chart,c)=>{
+ observer.observe(chart)
+ const tip=chart.nextElementSibling, original=tip.innerHTML
+ tip.setAttribute('aria-live','polite')
+ const items=[...chart.children]
+ items.forEach((row,i)=>{
+  row.classList.add('chartChoice')
+  row.tabIndex=0
+  row.setAttribute('role','button')
+  row.setAttribute('aria-pressed','false')
+  const value=row.querySelector('.val').firstChild.textContent.trim()
+  const ratio=Number(value.replace('.',''))/1199
+  const pct=Math.round(Math.abs(ratio-1)*100)
+  const result=c&&i===2?'A média de referência é de 1.199 visualizações por reel, calculada a partir de 41 reels.':('<b>'+row.querySelector('span').textContent+'</b> · '+value+' visualizações'+(c?'':' em média por reel')+', '+pct+'% '+(ratio>1?'acima':'abaixo')+' da média geral de 1.199.'+(c?' <a target="_blank" rel="noopener" href="'+document.querySelectorAll('tbody a')[i===0?4:3].href+'">Ver reel ↗</a>':' Amostra de '+row.querySelector('small').textContent+'.'))
+  row.onclick=()=>{
+   const active=row.getAttribute('aria-pressed')==='true'
+   items.forEach(r=>r.setAttribute('aria-pressed',!active&&r===row))
+   tip.innerHTML=active?original:result
+   pop(tip)
+  }
+  row.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();row.click()}}
+ })
+})
+buttons.forEach(b=>b.addEventListener('click',()=>pop(document.querySelector('tbody'))))
 </script></body></html>
